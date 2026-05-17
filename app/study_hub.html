@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#52555c",
+                    "surface-container-high": "#1c2028",
+                    "tertiary-fixed-dim": "#ff6dce",
+                    "on-primary-fixed-variant": "#004a5c",
+                    "error-container": "#9f0519",
+                    "inverse-primary": "#006880",
+                    "on-tertiary": "#440032",
+                    "error": "#ff716c",
+                    "secondary-fixed": "#dac9ff",
+                    "surface-bright": "#282c36",
+                    "tertiary": "#ff60cc",
+                    "secondary-container": "#7000ff",
+                    "outline-variant": "#45484f",
+                    "on-primary-fixed": "#002a35",
+                    "on-background": "#ecedf6",
+                    "on-primary": "#004a5d",
+                    "tertiary-container": "#fd00c5",
+                    "secondary-fixed-dim": "#ceb9ff",
+                    "on-tertiary-fixed": "#350027",
+                    "tertiary-fixed": "#ff88d3",
+                    "on-secondary-fixed-variant": "#6300e2",
+                    "primary-fixed": "#00cffc",
+                    "outline": "#73757d",
+                    "on-tertiary-container": "#000000",
+                    "on-surface-variant": "#a9abb3",
+                    "surface": "#0b0e14",
+                    "on-primary-container": "#004050",
+                    "primary-fixed-dim": "#00c0ea",
+                    "primary": "#69daff",
+                    "on-surface": "#ecedf6",
+                    "surface-container-highest": "#22262f",
+                    "on-secondary-container": "#f8f1ff",
+                    "error-dim": "#d7383b",
+                    "background": "#0b0e14",
+                    "surface-variant": "#22262f",
+                    "secondary": "#ac89ff",
+                    "on-tertiary-fixed-variant": "#700056",
+                    "surface-container-low": "#10131a",
+                    "on-secondary-fixed": "#41009a",
+                    "surface-tint": "#69daff",
+                    "inverse-surface": "#f9f9ff",
+                    "on-error-container": "#ffa8a3",
+                    "secondary-dim": "#874cff",
+                    "surface-container-lowest": "#000000",
+                    "primary-dim": "#00c0ea",
+                    "tertiary-dim": "#ff60cc",
+                    "surface-container": "#161a21",
+                    "primary-container": "#00cffc",
+                    "surface-dim": "#0b0e14",
+                    "on-secondary": "#290067",
+                    "on-error": "#490006"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #0b0e14; }
+        .glass-panel {
+            background: rgba(22, 26, 33, 0.6);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(69, 72, 79, 0.15);
+        }
+        .mesh-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(105, 218, 255, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 10% 20%, rgba(172, 137, 255, 0.05) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(255, 96, 204, 0.05) 0%, transparent 40%);
+        }
+        .lume-shadow {
+            box-shadow: 0 0 60px -12px rgba(105, 218, 255, 0.15);
+        }
+        .pulse-ring {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #00cffc;
+            border-radius: 50%;
+        }
+        .pulse-ring::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            right: -100%;
+            bottom: -100%;
+            border: 2px solid rgba(0, 207, 252, 0.4);
+            border-radius: 50%;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+    </style>
+
+<style>
+/* Custom Overrides */
+html.dark * {
+    color: white !important;
+}
+.lab-bg {
+    position: relative;
+}
+html.dark .lab-bg {
+    background-color: #0b0e14 !important;
+}
+.lab-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  max-width: 100vw;
+  max-height: 100vh;
+  box-sizing: border-box;
+  z-index: -1;
+  pointer-events: none;
+}
+.animated-bg-container {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -2;
+    pointer-events: none;
+}
+.animated-pulse-1 {
+    position: absolute; top: 0; left: 25%; width: 24rem; height: 24rem;
+    background-color: rgba(139, 92, 246, 0.1); border-radius: 9999px; mix-blend-mode: normal;
+    filter: blur(128px); animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.animated-pulse-2 {
+    position: absolute; bottom: 0; right: 25%; width: 24rem; height: 24rem;
+    background-color: rgba(99, 102, 241, 0.1); border-radius: 9999px; mix-blend-mode: normal;
+    filter: blur(128px); animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; animation-delay: 0.7s;
+}
+.animated-pulse-3 {
+    position: absolute; top: 25%; right: 33.33%; width: 16rem; height: 16rem;
+    background-color: rgba(217, 70, 239, 0.1); border-radius: 9999px; mix-blend-mode: normal;
+    filter: blur(96px); animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; animation-delay: 1s;
+}
+</style>
+</head>
+<body class="lab-bg bg-surface text-on-surface mesh-gradient min-h-screen selection:bg-primary/30">
+<div class="animated-bg-container">
+    <div class="animated-pulse-1"></div>
+    <div class="animated-pulse-2"></div>
+    <div class="animated-pulse-3"></div>
+</div>
+
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-slate-950/60 backdrop-blur-3xl shadow-[0_0_50px_-12px_rgba(0,209,255,0.1)] flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-8">
+<div class="text-2xl font-bold tracking-tighter text-white"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-2xl drop-shadow-[0_0_8px_rgba(0,209,255,0.6)]" style="font-variation-settings: 'FILL' 1;">category</span>NoteNova AI</div></div>
+
+</div>
+<div class="flex-1 max-w-xl mx-8 relative">
+<div class="absolute left-3 top-1/2 -translate-y-1/2 text-primary">
+<span class="material-symbols-outlined text-lg">search</span>
+</div>
+<input class="w-full bg-surface-container-lowest border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-1 focus:ring-primary/40 transition-all placeholder:text-on-surface-variant" placeholder="Search insights, tags, or collections..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+
+<div class="h-8 w-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant/30">
+<img alt="Student profile avatar" class="w-full h-full object-cover" data-alt="Portrait of a young male student with glasses in soft studio lighting against a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBthaHl1eJQrdbjJqmhDChR6ax8ppIvN8xTIeK30UAsTRyCCbd1O2s0PzdU108hwWAETUK1hw_dHr6qeB1oMmGasc3ge5Ur-2r_n4XwNuKIASUJ4BstVRtmIcbN0Vy-F9b3yK97x9YysPxfU5F7ktMj0XoI8b31dEGkuIYdf6z9zEMGuLdG5teIsIOxVaV2Zitc-MVtkdsdPrZ1QuNlQV-l1N-xfN3GVVpnMldOeKvDDIbdiZNoQACcQykGYp315nXV7P9qQgzlQ-8l"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900/40 backdrop-blur-2xl surface-container-low-shift shadow-2xl shadow-cyan-500/5 flex flex-col h-full py-8 px-4 z-40">
+<div class="mt-16 mb-8 flex flex-col items-center">
+<div class="relative w-16 h-16 mb-4">
+<div class="absolute inset-0 bg-primary/20 blur-xl rounded-full"></div>
+<div class="relative w-full h-full bg-surface-container-highest rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+</div>
+</div>
+<div class="text-xl font-black text-white text-center">NoteNova</div>
+<div class="font-manrope uppercase tracking-widest text-[10px] text-slate-500 mt-1">Ethereal Intelligence</div>
+</div>
+<div class="space-y-1 flex-1">
+<div class="px-4 py-2 font-manrope uppercase tracking-widest text-[10px] text-slate-500">Navigation</div>
+<a class="flex items-center gap-3 px-4 py-3 hover:text-slate-300 hover:backdrop-blur-3xl hover:bg-white/5 transition-all duration-500 ease-in-out rounded-xl text-white" href="high_priority.html">
+<span class="material-symbols-outlined text-lg text-white">priority_high</span>
+<span class="font-manrope uppercase tracking-widest text-[10px] text-white">High Priority</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white font-bold border-r-2 border-cyan-400 bg-cyan-400/10 transition-all duration-500 ease-in-out rounded-xl" href="study_hub.html">
+<span class="material-symbols-outlined text-lg">auto_stories</span>
+<span class="font-manrope uppercase tracking-widest text-[10px]">Study Hub</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:text-slate-300 hover:backdrop-blur-3xl hover:bg-white/5 transition-all duration-500 ease-in-out rounded-xl text-white" href="archive.html">
+<span class="material-symbols-outlined text-lg">archive</span>
+<span class="font-manrope uppercase tracking-widest text-[10px]">Archive</span>
+</a>
+</div>
+<div class="mb-4">
+<button class="w-full bg-primary hover:bg-primary-dim text-on-primary font-bold py-3 px-4 rounded-full flex items-center justify-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined">add</span>
+<span class="font-manrope uppercase tracking-widest text-[10px]">New Insight</span>
+</button>
+</div>
+<div class="space-y-1 border-t border-outline-variant/10 pt-4">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-300 hover:bg-white/5 transition-all duration-300 rounded-xl" href="settings.html">
+<span class="material-symbols-outlined text-lg text-white">settings</span>
+<span class="font-manrope uppercase tracking-widest text-[10px] text-white">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-300 hover:bg-white/5 transition-all duration-300 rounded-xl" href="#">
+<span class="material-symbols-outlined text-lg">help</span>
+<span class="font-manrope uppercase tracking-widest text-[10px]">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 pt-24 px-8 pb-12">
+<!-- Header Section -->
+<header class="mb-12 relative">
+<div class="flex items-end justify-between">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<div class="px-3 py-1 bg-primary/10 border border-primary/20 rounded-full">
+<span class="text-primary font-manrope uppercase tracking-widest text-[10px] font-bold">Crystal Prism Theme</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="pulse-ring relative"></div>
+<span class="text-on-surface-variant font-manrope uppercase tracking-widest text-[10px] ml-4">AI Synthesis Active</span>
+</div>
+</div>
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface">Study Hub <span class="text-primary-fixed-dim">Collections</span></h1>
+<p class="text-on-surface-variant mt-2 max-w-lg">Manage your intellectual assets with ethereal precision. Every node represents a fragment of neural understanding.</p>
+</div>
+<div class="flex gap-4">
+<button class="bg-surface-container-high hover:bg-surface-container-highest text-on-surface px-4 py-2 rounded-xl text-sm transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                        Sort by Recent
+                    </button>
+<button class="bg-primary/20 border border-primary/30 hover:bg-primary/30 text-primary px-4 py-2 rounded-xl text-sm transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">grid_view</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Bento Grid Collections -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[280px]">
+<!-- #Study - The Foundation -->
+<div class="md:col-span-8 glass-panel rounded-xl lume-shadow p-8 flex flex-col group hover:scale-[1.01] transition-transform duration-500 overflow-hidden relative">
+<div class="absolute -right-12 -top-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl group-hover:bg-primary/10 transition-all"></div>
+<div class="flex justify-between items-start relative z-10">
+<div>
+<div class="text-primary font-bold text-lg mb-1">#Study</div>
+<h3 class="text-2xl font-bold">Academic Core</h3>
+</div>
+<div class="w-12 h-12 bg-surface-container rounded-full flex items-center justify-center text-primary-fixed border border-primary/20">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+</div>
+<div class="mt-auto flex justify-between items-end relative z-10">
+<div>
+</div>
+<button id="workspace-study-btn" class="bg-white/5 hover:bg-white/10 px-6 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-2">
+                        Enter Workspace
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Visual Decoration Overlap -->
+<div class="absolute right-0 bottom-0 pointer-events-none opacity-40 translate-x-1/4 translate-y-1/4 scale-150">
+<span class="material-symbols-outlined text-[160px] text-primary/10" style="font-variation-settings: 'FILL' 1;">hexagon</span>
+</div>
+</div>
+<!-- #Exam - The Focus -->
+<div class="md:col-span-4 bg-tertiary/10 border border-tertiary/20 rounded-xl p-8 flex flex-col group relative overflow-hidden">
+<div class="absolute -left-10 top-20 w-40 h-40 bg-tertiary/20 rounded-full blur-3xl"></div>
+<div class="flex justify-between items-start relative z-10">
+<div>
+<div class="text-tertiary font-bold text-lg mb-1">#Exam</div>
+<h3 class="text-2xl font-bold">Finals Prep</h3>
+</div>
+<div class="w-12 h-12 bg-tertiary/20 rounded-full flex items-center justify-center text-tertiary border border-tertiary/30">
+<span class="material-symbols-outlined">alarm_on</span>
+</div>
+</div>
+<div class="mt-8 space-y-3 relative z-10">
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[65%]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">
+<span>Readiness</span>
+<span class="text-tertiary">65% Synthesis</span>
+</div>
+</div>
+<div class="mt-auto relative z-10">
+<button id="flashcard-session-btn" class="w-full bg-tertiary text-on-tertiary font-bold py-3 rounded-full text-xs transition-all active:scale-95 hover:shadow-lg hover:shadow-tertiary/20">
+                        Flashcard Session
+                    </button>
+</div>
+</div>
+
+<!-- Micro Cards Grid -->
+<div id="mind-maps-card" class="md:col-span-3 glass-panel rounded-xl p-6 flex flex-col items-center text-center justify-center gap-4 group hover:bg-primary/5 transition-all cursor-pointer">
+<div class="w-14 h-14 bg-surface-container-highest rounded-2xl flex items-center justify-center rotate-3 group-hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">psychology</span>
+</div>
+<div class="font-bold text-sm">Mind Maps</div>
+<div class="text-[10px] text-on-surface-variant font-manrope uppercase tracking-widest">12 Active Maps</div>
+</div>
+<div id="transcriptions-card" class="md:col-span-3 glass-panel rounded-xl p-6 flex flex-col items-center text-center justify-center gap-4 group hover:bg-secondary/5 transition-all cursor-pointer">
+<div class="w-14 h-14 bg-surface-container-highest rounded-2xl flex items-center justify-center -rotate-3 group-hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-secondary text-3xl">mic_external_on</span>
+</div>
+<div class="font-bold text-sm">Transcriptions</div>
+<div class="text-[10px] text-on-surface-variant font-manrope uppercase tracking-widest">48h Recorded</div>
+</div>
+<div id="reference-hub-card" class="md:col-span-3 glass-panel rounded-xl p-6 flex flex-col items-center text-center justify-center gap-4 group hover:bg-tertiary/5 transition-all cursor-pointer">
+<div class="w-14 h-14 bg-surface-container-highest rounded-2xl flex items-center justify-center rotate-6 group-hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-tertiary text-3xl">collections_bookmark</span>
+</div>
+<div class="font-bold text-sm">Reference Hub</div>
+<div class="text-[10px] text-on-surface-variant font-manrope uppercase tracking-widest">340 Resources</div>
+</div>
+<div id="add-category-card" class="md:col-span-3 glass-panel rounded-xl p-6 flex flex-col items-center text-center justify-center gap-4 group hover:bg-white/5 transition-all cursor-pointer">
+<div class="w-14 h-14 bg-surface-container-highest rounded-2xl flex items-center justify-center border-2 border-dashed border-outline-variant/30">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl">add</span>
+</div>
+<div class="font-bold text-sm">Add Category</div>
+<div class="text-[10px] text-on-surface-variant font-manrope uppercase tracking-widest">Custom Tag</div>
+</div>
+</div>
+        </div>
+
+        <!-- Dynamic Intelligence Feed -->
+        <div class="mt-16">
+            <h2 class="text-2xl font-black text-white mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">auto_awesome</span>
+                Distilled Intelligence Feed
+            </h2>
+            <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-20">
+                <!-- Real notes will be injected here -->
+            </div>
+        </div>
+    </main>
+<!-- Contextual FAB (Hidden on Study Hub as per rules, but included for reference of potential placement) -->
+<!-- Suppression logic applied: No FAB on this detailed overview screen -->
+<!-- Ambient Mesh Elements -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 opacity-30">
+<div class="absolute top-[10%] left-[5%] w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[20%] right-[10%] w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[150px]"></div>
+</div>
+<script src="./shared.js?v=3"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Inject Custom Ethereal CSS for modals and interactive elements
+    const style = document.createElement('style');
+    style.innerHTML = `
+        .ethereal-modal {
+            background: rgba(11, 14, 20, 0.85);
+            backdrop-filter: blur(32px);
+            border: 1px solid rgba(0, 207, 252, 0.15);
+            box-shadow: 0 0 80px -10px rgba(0, 207, 252, 0.25);
+        }
+        .flashcard-3d {
+            perspective: 1000px;
+        }
+        .flashcard-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flashcard-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+            position: absolute;
+            inset: 0;
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.02); }
+        }
+        .floating-node {
+            animation: float-slow 4s ease-in-out infinite;
+        }
+    `;
+    document.head.appendChild(style);
+
+    // ==========================================
+    // 1. #Study "Enter Workspace" Action
+    // ==========================================
+    const workspaceStudyBtn = document.getElementById("workspace-study-btn");
+    if (workspaceStudyBtn) {
+        workspaceStudyBtn.addEventListener("click", () => {
+            const feed = document.getElementById("notes-grid");
+            if (feed) {
+                feed.scrollIntoView({ behavior: 'smooth' });
+                // Robust DOM-based filtering of existing rendered cards to avoid ReferenceErrors
+                const cards = feed.querySelectorAll('article');
+                let visibleCount = 0;
+                
+                cards.forEach(card => {
+                    const titleEl = card.querySelector('h3');
+                    const catEl = card.querySelector('.text-cyan-400');
+                    const titleText = titleEl ? titleEl.textContent.toLowerCase() : '';
+                    const catText = catEl ? catEl.textContent.toLowerCase() : '';
+                    
+                    // Match academic topics
+                    if (titleText.includes('study') || titleText.includes('physics') || titleText.includes('quantum') || titleText.includes('core') || titleText.includes('computer') || catText.includes('physics') || catText.includes('quantum') || catText.includes('core') || catText.includes('computer') || catText.includes('synthesis')) {
+                        card.style.display = '';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                
+                if (typeof NoteNovaShared !== 'undefined' && typeof NoteNovaShared.showToast === 'function') {
+                    NoteNovaShared.showToast(`Workspace: Academic Core Activated (${visibleCount} items) 📚`);
+                }
+            }
+        });
+    }
+
+    // ==========================================
+    // 2. #Exam "Flashcard Session" Modal
+    // ==========================================
+    const flashcardSessionBtn = document.getElementById("flashcard-session-btn");
+    if (flashcardSessionBtn) {
+        flashcardSessionBtn.addEventListener("click", () => {
+            let deck = [
+                { q: "What is Grover's Algorithm?", a: "A quantum algorithm providing a quadratic speedup for searching unsorted databases." },
+                { q: "SSM vs Transformer: Main difference?", a: "SSMs scale linearly O(N) with context length, whereas Transformers scale quadratically O(N²)." },
+                { q: "What is zero-cost abstraction in Rust?", a: "Abstractions that compile down to assembly equivalent to hand-written low-level code without runtime penalty." }
+            ];
+
+            // Safely seed from actual distilled notes if available
+            if (typeof NoteNovaShared !== 'undefined' && typeof NoteNovaShared.getNotes === 'function') {
+                const notes = NoteNovaShared.getNotes().filter(n => !n.isArchived);
+                if (notes.length > 0) {
+                    deck = notes.map(n => ({
+                        q: n.title,
+                        a: n.executive_summary || "No description available."
+                    })).slice(0, 5);
+                }
+            }
+
+            let currentIndex = 0;
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md";
+            modal.innerHTML = `
+                <div class="ethereal-modal w-full max-w-lg rounded-2xl p-6 relative flex flex-col gap-6 animate-in zoom-in-95 duration-200">
+                    <button class="absolute top-4 right-4 text-slate-400 hover:text-white" onclick="this.closest('.fixed').remove()">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-tertiary">alarm_on</span>
+                        <h3 class="text-xl font-bold text-white">Interactive Flashcard Session</h3>
+                    </div>
+                    <div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden">
+                        <div id="flashcard-progress" class="h-full bg-tertiary transition-all duration-300" style="width: 33%"></div>
+                    </div>
+                    <div class="flashcard-3d h-60 w-full cursor-pointer">
+                        <div id="flashcard-card" class="flashcard-inner h-full w-full relative">
+                            <div class="flashcard-front bg-slate-900/60 border border-white/10 rounded-xl p-6 flex flex-col justify-center items-center text-center">
+                                <span class="text-[10px] text-tertiary uppercase tracking-widest font-bold mb-4">Question</span>
+                                <p id="flashcard-q" class="text-lg font-bold text-white"></p>
+                                <span class="text-xs text-slate-500 mt-6 flex items-center gap-1"><span class="material-symbols-outlined text-sm">flip</span> Click to Flip</span>
+                            </div>
+                            <div class="flashcard-back bg-slate-950 border border-tertiary/20 rounded-xl p-6 flex flex-col justify-center items-center text-center">
+                                <span class="text-[10px] text-primary uppercase tracking-widest font-bold mb-4">Answer</span>
+                                <p id="flashcard-a" class="text-sm text-slate-200"></p>
+                                <span class="text-xs text-slate-500 mt-6 flex items-center gap-1"><span class="material-symbols-outlined text-sm">flip</span> Click to Flip Back</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <button id="flashcard-prev" class="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-xl text-xs font-bold text-white flex items-center gap-1 transition-all">
+                            <span class="material-symbols-outlined text-sm">arrow_back</span> Prev
+                        </button>
+                        <div class="flex gap-2">
+                            <button id="flashcard-again" class="px-4 py-2 bg-red-500/20 text-red-400 border border-red-500/20 rounded-xl text-xs font-bold hover:bg-red-500/30 transition-all">Study Again</button>
+                            <button id="flashcard-gotit" class="px-4 py-2 bg-primary/20 text-primary border border-primary/20 rounded-xl text-xs font-bold hover:bg-primary/30 transition-all">Got It!</button>
+                        </div>
+                        <button id="flashcard-next" class="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-xl text-xs font-bold text-white flex items-center gap-1 transition-all">
+                            Next <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            const card = modal.querySelector('#flashcard-card');
+            const qEl = modal.querySelector('#flashcard-q');
+            const aEl = modal.querySelector('#flashcard-a');
+            const progress = modal.querySelector('#flashcard-progress');
+
+            function updateCard() {
+                card.classList.remove('is-flipped');
+                setTimeout(() => {
+                    qEl.textContent = deck[currentIndex].q;
+                    aEl.textContent = deck[currentIndex].a;
+                    progress.style.width = ((currentIndex + 1) / deck.length) * 100 + '%';
+                }, 150);
+            }
+
+            card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+
+            modal.querySelector('#flashcard-prev').addEventListener('click', () => {
+                if (currentIndex > 0) { currentIndex--; updateCard(); }
+            });
+            modal.querySelector('#flashcard-next').addEventListener('click', () => {
+                if (currentIndex < deck.length - 1) { currentIndex++; updateCard(); }
+            });
+            modal.querySelector('#flashcard-gotit').addEventListener('click', () => {
+                if (typeof NoteNovaShared !== 'undefined' && typeof NoteNovaShared.showToast === 'function') NoteNovaShared.showToast("Marked as Understood!");
+                if (currentIndex < deck.length - 1) { currentIndex++; updateCard(); } else { modal.remove(); }
+            });
+            modal.querySelector('#flashcard-again').addEventListener('click', () => {
+                if (typeof NoteNovaShared !== 'undefined' && typeof NoteNovaShared.showToast === 'function') NoteNovaShared.showToast("Added back to session stack.");
+                if (currentIndex < deck.length - 1) { currentIndex++; updateCard(); } else { modal.remove(); }
+            });
+
+            updateCard();
+        });
+    }
+
+    // ==========================================
+    // 3. Vocal Memo, sketches, web clips clicks
+    // ==========================================
+    const vocalBtn = document.getElementById("tag-vocal-btn");
+    const sketchesBtn = document.getElementById("tag-sketches-btn");
+    const webclipsBtn = document.getElementById("tag-webclips-btn");
+
+    if (vocalBtn) {
+        vocalBtn.addEventListener("click", () => {
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md";
+            modal.innerHTML = `
+                <div class="ethereal-modal w-full max-w-md rounded-2xl p-6 relative flex flex-col items-center gap-6 animate-in zoom-in-95 duration-200">
+                    <button class="absolute top-4 right-4 text-slate-400 hover:text-white" onclick="this.closest('.fixed').remove()">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                    <span class="material-symbols-outlined text-4xl text-primary animate-pulse">mic</span>
+                    <h3 class="text-xl font-bold text-white text-center">AI Audio Neural Sandbox</h3>
+                    <p class="text-xs text-slate-400 text-center">NoteNova is actively listening. Dictate your spontaneous academic insight, theory, or lecture snippet.</p>
+                    <div class="w-full bg-slate-950/50 rounded-xl p-4 border border-white/5 flex flex-col gap-2">
+                        <div class="h-8 flex justify-center items-center gap-1">
+                            <span class="w-1 h-3 bg-primary rounded-full animate-pulse"></span>
+                            <span class="w-1 h-6 bg-primary rounded-full animate-pulse delay-75"></span>
+                            <span class="w-1 h-4 bg-primary rounded-full animate-pulse delay-150"></span>
+                            <span class="w-1 h-7 bg-primary rounded-full animate-pulse delay-300"></span>
+                            <span class="w-1 h-2 bg-primary rounded-full animate-pulse delay-75"></span>
+                        </div>
+                        <input id="mic-input-text" type="text" class="w-full bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Or type your voice thoughts here...">
+                    </div>
+                    <button id="save-vocal-btn" class="w-full py-2.5 bg-primary text-slate-950 font-bold rounded-xl text-xs tracking-wider uppercase transition-all active:scale-[0.98]">
+                        Save Sandbox Note
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            modal.querySelector('#save-vocal-btn').addEventListener('click', () => {
+                const text = modal.querySelector('#mic-input-text').value.trim() || "Spontaneous audio insight on Neural Architecture Theory.";
+                if (typeof NoteNovaShared !== 'undefined' && typeof NoteNovaShared.addNote === 'function') {
+                    NoteNovaShared.addNote({
+                        title: "Audio Sandbox Insight",
+                        category: "Neural Sandbox",
+                        executive_summary: text,
+                        isPriority: false
+                    });
+                    if (typeof NoteNovaShared.showToast === 'function') NoteNovaShared.showToast("Sandbox Audio Note Saved 🎤");
+                    modal.remove();
+                    setTimeout(() => window.location.reload(), 800);
+                }
+            });
+        });
+    }
+
+    if (sketchesBtn) {
+        sketchesBtn.addEventListener("click", () => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*';
+            input.onchange = () => {
+                if (typeof NoteNovaShared !== 'undefined' && typeof NoteNovaShared.showToast === 'function') {
+                    NoteNovaShared.showToast("Analyzing Sketch with Ethereal OCR... 🔍");
+                    setTimeout(() => {
+                        NoteNovaShared.addNote({
+                            title: "AI Synthesis: Visual Sketch",
+                            category: "Neural Sandbox",
+                            executive_summary: "Crystalline model of neural architectures and distributed vector representations captured from sketches.",
+                            isPriority: false
+                        });
+                        NoteNovaShared.showToast("Visual Sketch Synthesized 🎨");
+                        setTimeout(() => window.location.reload(), 1000);
+                    }, 2000);
+                }
+            };
+            input.click();
+        });
+    }
+
+    if (webclipsBtn) {
+        webclipsBtn.addEventListener("click", () => {
+            const url = prompt("Enter the Web Article/Resource URL to Distill:");
+            if (url) {
+                if (typeof NoteNovaShared !== 'undefined' && typeof NoteNovaShared.showToast === 'function') {
+                    NoteNovaShared.showToast("Extracting & Distilling Web Resource... 🌐");
+                    setTimeout(() => {
+                        NoteNovaShared.addNote({
+                            title: "Distilled Article: " + url.replace(/(^\w+:|^)\/\//, ''),
+                            category: "Neural Sandbox",
+                            executive_summary: "AI-distilled summary of key concepts, formulas, and academic findings extracted from the submitted resource: " + url,
+                            isPriority: false
+                        });
+                        NoteNovaShared.showToast("Web Clip Distilled successfully ✨");
+                        setTimeout(() => window.location.reload(), 1000);
+                    }, 2500);
+                }
+            }
+        });
+    }
+
+    // ==========================================
+    // 4. "Merge Insights" Spotlight Consolidation
+    // ==========================================
+    const mergeBtn = document.getElementById("merge-insights-btn");
+    const dismissBtn = document.getElementById("dismiss-insight-btn");
+    if (mergeBtn) {
+        mergeBtn.addEventListener("click", () => {
+            // Fullscreen merge loading overlay
+            const overlay = document.createElement('div');
+            overlay.className = "fixed inset-0 z-[200] flex flex-col justify-center items-center p-4 bg-slate-950/95 backdrop-blur-xl animate-in fade-in duration-300";
+            overlay.innerHTML = `
+                <div class="relative w-40 h-40 flex items-center justify-center mb-6">
+                    <div class="absolute inset-0 bg-primary/20 blur-[50px] rounded-full animate-pulse"></div>
+                    <span class="material-symbols-outlined text-6xl text-primary animate-spin duration-3000">change_circle</span>
+                </div>
+                <h3 class="text-xl font-bold text-white tracking-wide text-center">Consolidating Overlapping Neural Clusters...</h3>
+                <p class="text-xs text-slate-500 text-center mt-2 max-w-sm">Merging #Study/Physics concepts with #Ideas/Quantum Sandboxes to build a Master Intelligence Deck.</p>
+            `;
+            document.body.appendChild(overlay);
+
+            setTimeout(() => {
+                if (typeof NoteNovaShared !== 'undefined' && typeof NoteNovaShared.addNote === 'function') {
+                    NoteNovaShared.addNote({
+                        title: "Unified Master Deck: Physics & Quantum",
+                        category: "Quantum Physics Core",
+                        executive_summary: "Deep academic integration and mathematical bridge established between sparse distributed neural networks, physical architectures, and Grover's search space speedups.",
+                        isPriority: true
+                    });
+                    overlay.remove();
+                    if (typeof NoteNovaShared.showToast === 'function') {
+                        NoteNovaShared.showToast("Unified Master Deck successfully Created! 🌌");
+                    }
+                    setTimeout(() => window.location.reload(), 1000);
+                }
+            }, 3000);
+        });
+    }
+    if (dismissBtn) {
+        dismissBtn.addEventListener("click", (e) => {
+            e.target.closest('.md\\:col-span-7').remove();
+            if (typeof NoteNovaShared !== 'undefined' && typeof NoteNovaShared.showToast === 'function') {
+                NoteNovaShared.showToast("Consolidation Spotlight Dismissed.");
+            }
+        });
+    }
+
+    // ==========================================
+    // 5. Mind Maps Interactive Neural Map Modal
+    // ==========================================
+    const mindMapsCard = document.getElementById("mind-maps-card");
+    if (mindMapsCard) {
+        mindMapsCard.addEventListener("click", () => {
+            let notes = [];
+            if (typeof NoteNovaShared !== 'undefined' && typeof NoteNovaShared.getNotes === 'function') {
+                notes = NoteNovaShared.getNotes().filter(n => !n.isArchived);
+            }
+
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md";
+            
+            // Render the Hub Selection List by default
+            function renderSelector() {
+                let listHtml = '';
+                if (notes.length === 0) {
+                    listHtml = `<div class="text-center text-slate-500 font-medium py-16">Create some notes or chats first to visualize your interactive Mind Maps!</div>`;
+                } else {
+                    listHtml = '<div class="flex flex-col gap-3 max-h-[350px] overflow-y-auto pr-1 w-full">';
+                    notes.forEach(note => {
+                        listHtml += `
+                            <div data-note-id="${note.id}" class="chat-map-row bg-white/[0.02] border border-white/5 hover:border-primary/40 rounded-xl p-4 flex justify-between items-center cursor-pointer hover:bg-white/5 transition-all group">
+                                <div class="flex-1 min-w-0 pr-4">
+                                    <span class="text-[9px] font-bold text-primary px-2 py-0.5 bg-primary/10 rounded-full tracking-wider uppercase mb-2 inline-block">${note.category || 'Synthesis'}</span>
+                                    <h4 class="text-sm font-bold text-white group-hover:text-primary transition-colors truncate">${note.title}</h4>
+                                </div>
+                                <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">hub</span>
+                            </div>
+                        `;
+                    });
+                    listHtml += '</div>';
+                }
+
+                modal.innerHTML = `
+                    <div class="ethereal-modal w-full max-w-lg rounded-2xl p-6 relative flex flex-col gap-6 animate-in zoom-in-95 duration-200">
+                        <button class="absolute top-4 right-4 text-slate-400 hover:text-white" onclick="this.closest('.fixed').remove()">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">psychology</span>
+                            <h3 class="text-xl font-bold text-white">Interactive Neural Mind Map Hub</h3>
+                        </div>
+                        <p class="text-xs text-slate-400">Select a study chat/topic to explore its unique conceptual network graph. Mind maps are calculated individually per chat.</p>
+                        ${listHtml}
+                    </div>
+                `;
+
+                // Attach click listeners to rows
+                modal.querySelectorAll('.chat-map-row').forEach(row => {
+                    row.addEventListener('click', () => {
+                        const noteId = row.getAttribute('data-note-id');
+                        const selectedNote = notes.find(n => n.id === noteId);
+                        if (selectedNote) {
+                            renderMapForNote(selectedNote);
+                        }
+                    });
+                });
+            }
+
+            function renderMapForNote(note) {
+                // Fetch dynamic concept nodes
+                let concepts = [];
+                if (note.structural_breakdown && Array.isArray(note.structural_breakdown)) {
+                    concepts = note.structural_breakdown.map(s => ({
+                        name: s.concept,
+                        desc: s.description || "Core conceptual breakdown."
+                    }));
+                }
+
+                if (concepts.length === 0 && note.quick_notes && Array.isArray(note.quick_notes)) {
+                    concepts = note.quick_notes.map(qn => ({
+                        name: qn.substring(0, 20) + (qn.length > 20 ? '...' : ''),
+                        desc: qn
+                    }));
+                }
+
+                if (concepts.length === 0) {
+                    concepts = [
+                        { name: "Core Thesis", desc: note.executive_summary || "Main theoretical takeaway of the session." },
+                        { name: "Analytic Insight", desc: "Advanced AI-synthesized conceptual framework." },
+                        { name: "Core Definition", desc: "Synthesized core parameters and mathematical definitions." },
+                        { name: "Interactive Summary", desc: "Cognitive feedback generated by the educational processor." }
+                    ];
+                }
+
+                // Keep only top 4 for visually balanced SVG
+                concepts = concepts.slice(0, 4);
+
+                let nodesHtml = `
+                    <svg viewBox="0 0 800 500" class="w-full h-full max-h-[350px]">
+                        <!-- Connections -->
+                        <line x1="400" y1="250" x2="200" y2="130" stroke="rgba(0, 207, 252, 0.3)" stroke-width="2" stroke-dasharray="4" />
+                        <line x1="400" y1="250" x2="600" y2="130" stroke="rgba(172, 137, 255, 0.3)" stroke-width="2" stroke-dasharray="4" />
+                        <line x1="400" y1="250" x2="250" y2="380" stroke="rgba(255, 96, 204, 0.3)" stroke-width="2" stroke-dasharray="4" />
+                        <line x1="400" y1="250" x2="550" y2="380" stroke="rgba(255, 255, 255, 0.2)" stroke-width="2" stroke-dasharray="4" />
+
+                        <!-- Central Node (Selected Topic Title) -->
+                        <circle cx="400" cy="250" r="38" fill="#0b0e14" stroke="#00cffc" stroke-width="4" />
+                        <text x="400" y="254" fill="white" font-size="9" font-weight="bold" text-anchor="middle">${note.title.substring(0, 10)}...</text>
+                `;
+
+                const positions = [
+                    { x: 200, y: 130, color: '#00cffc' },
+                    { x: 600, y: 130, color: '#ac89ff' },
+                    { x: 250, y: 380, color: '#ff60cc' },
+                    { x: 550, y: 380, color: '#ecedf6' }
+                ];
+
+                concepts.forEach((concept, idx) => {
+                    const pos = positions[idx];
+                    const label = concept.name.substring(0, 14) + (concept.name.length > 14 ? '...' : '');
+                    const cleanDesc = concept.desc.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+                    
+                    nodesHtml += `
+                        <!-- Branch Node -->
+                        <g class="cursor-pointer group floating-node concept-node" data-name="${concept.name}" data-desc="${cleanDesc}">
+                            <circle cx="${pos.x}" cy="${pos.y}" r="26" fill="#0b0e14" stroke="${pos.color}" stroke-width="2" class="hover:stroke-white transition-colors" />
+                            <text x="${pos.x}" y="${pos.y + 4}" fill="#ecedf6" font-size="8" text-anchor="middle">${label}</text>
+                        </g>
+                    `;
+                });
+
+                nodesHtml += `</svg>`;
+
+                modal.innerHTML = `
+                    <div class="ethereal-modal w-full max-w-2xl rounded-2xl p-6 relative flex flex-col gap-6 animate-in zoom-in-95 duration-200">
+                        <button class="absolute top-4 right-4 text-slate-400 hover:text-white" onclick="this.closest('.fixed').remove()">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                        <div class="flex justify-between items-center pr-8">
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary">hub</span>
+                                <h3 class="text-xl font-bold text-white truncate max-w-md">${note.title}</h3>
+                            </div>
+                            <button id="back-to-hub-btn" class="px-3 py-1 bg-white/5 hover:bg-white/10 rounded-lg text-[10px] font-bold text-slate-300 flex items-center gap-1 transition-all">
+                                <span class="material-symbols-outlined text-xs">arrow_back</span> Back to Hub
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-400">Calculated neural linkage map. Click on any of the floating concept nodes to deep-dive into its explanation.</p>
+                        
+                        <div class="w-full bg-slate-950/60 rounded-xl p-4 border border-white/5 flex items-center justify-center overflow-hidden relative">
+                            ${nodesHtml}
+                        </div>
+
+                        <!-- Active Concept Insight Panel -->
+                        <div id="concept-insight-panel" class="p-4 rounded-xl bg-primary/5 border border-primary/10 text-xs text-slate-300 min-h-[80px] flex flex-col gap-1 justify-center transition-all duration-300">
+                            <span class="text-[9px] font-black tracking-widest text-primary uppercase mb-1">Concept Explorer</span>
+                            <p class="text-slate-500 italic">Click on any floating orbital concept node above to reveal its deep scientific breakdown!</p>
+                        </div>
+                    </div>
+                `;
+
+                // Attach back to hub button listener
+                modal.querySelector('#back-to-hub-btn').addEventListener('click', renderSelector);
+
+                // Attach click listeners to Concept Nodes
+                modal.querySelectorAll('.concept-node').forEach(node => {
+                    node.addEventListener('click', () => {
+                        const name = node.getAttribute('data-name');
+                        const desc = node.getAttribute('data-desc');
+                        const panel = modal.querySelector('#concept-insight-panel');
+                        panel.innerHTML = `
+                            <span class="text-[9px] font-black tracking-widest text-primary uppercase mb-1">${name}</span>
+                            <p class="text-slate-200 leading-relaxed">${desc}</p>
+                        `;
+                        panel.classList.add('bg-primary/10');
+                        setTimeout(() => panel.classList.remove('bg-primary/10'), 300);
+                    });
+                });
+            }
+
+            // Start by rendering Selector
+            renderSelector();
+            document.body.appendChild(modal);
+        });
+    }
+
+    // ==========================================
+    // 6. Transcriptions Modal Action
+    // ==========================================
+    const transcriptionsCard = document.getElementById("transcriptions-card");
+    if (transcriptionsCard) {
+        transcriptionsCard.addEventListener("click", () => {
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md";
+            modal.innerHTML = `
+                <div class="ethereal-modal w-full max-w-lg rounded-2xl p-6 relative flex flex-col gap-6 animate-in zoom-in-95 duration-200">
+                    <button class="absolute top-4 right-4 text-slate-400 hover:text-white" onclick="this.closest('.fixed').remove()">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-secondary">mic_external_on</span>
+                        <h3 class="text-xl font-bold text-white">Transcription Sandbox Registry</h3>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <div class="bg-white/[0.02] border border-white/5 rounded-xl p-4 flex justify-between items-center">
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Quantum Computing Grover space.wav</h4>
+                                <p class="text-[10px] text-slate-500 mt-1">Recorded 12 mins ago • 04:32 mins</p>
+                            </div>
+                            <span class="material-symbols-outlined text-secondary cursor-pointer hover:scale-110 transition-transform">play_circle</span>
+                        </div>
+                        <div class="bg-white/[0.02] border border-white/5 rounded-xl p-4 flex justify-between items-center">
+                            <div>
+                                <h4 class="text-sm font-bold text-white">SSM context length long-tasks.wav</h4>
+                                <p class="text-[10px] text-slate-500 mt-1">Recorded 2 days ago • 12:15 mins</p>
+                            </div>
+                            <span class="material-symbols-outlined text-secondary cursor-pointer hover:scale-110 transition-transform">play_circle</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        });
+    }
+
+    // ==========================================
+    // 7. Reference Hub Modal Action
+    // ==========================================
+    const referenceHubCard = document.getElementById("reference-hub-card");
+    if (referenceHubCard) {
+        referenceHubCard.addEventListener("click", () => {
+            const modal = document.createElement('div');
+            modal.className = "fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md";
+            modal.innerHTML = `
+                <div class="ethereal-modal w-full max-w-lg rounded-2xl p-6 relative flex flex-col gap-6 animate-in zoom-in-95 duration-200">
+                    <button class="absolute top-4 right-4 text-slate-400 hover:text-white" onclick="this.closest('.fixed').remove()">
+                        <span class="material-symbols-outlined">close</span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-tertiary">collections_bookmark</span>
+                        <h3 class="text-xl font-bold text-white">Reference Library Resources</h3>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <a href="https://arxiv.org/" target="_blank" class="bg-white/[0.02] border border-white/5 rounded-xl p-4 flex justify-between items-center hover:bg-white/5 transition-colors">
+                            <div>
+                                <h4 class="text-sm font-bold text-white">arXiv.org Academic Repository</h4>
+                                <p class="text-[10px] text-slate-500 mt-1">Research publication indexing portal</p>
+                            </div>
+                            <span class="material-symbols-outlined text-tertiary">open_in_new</span>
+                        </a>
+                        <a href="https://fonts.google.com/" target="_blank" class="bg-white/[0.02] border border-white/5 rounded-xl p-4 flex justify-between items-center hover:bg-white/5 transition-colors">
+                            <div>
+                                <h4 class="text-sm font-bold text-white">Google Fonts & Symbols directory</h4>
+                                <p class="text-[10px] text-slate-500 mt-1">Styling assets registry</p>
+                            </div>
+                            <span class="material-symbols-outlined text-tertiary">open_in_new</span>
+                        </a>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        });
+    }
+
+    // ==========================================
+    // 8. Add Category Tag Modal Action
+    // ==========================================
+    const addCategoryCard = document.getElementById("add-category-card");
+    if (addCategoryCard) {
+        addCategoryCard.addEventListener("click", () => {
+            const newTag = prompt("Enter a custom category tag to create a workspace (e.g. #WebDev):");
+            if (newTag) {
+                if (typeof NoteNovaShared !== 'undefined' && typeof NoteNovaShared.showToast === 'function') {
+                    NoteNovaShared.showToast(`Custom Tag Workspace ${newTag} registered successfully! 🔖`);
+                }
+            }
+        });
+    }
+});
+</script>
+</body></html>

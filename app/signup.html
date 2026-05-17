@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NoteNova AI — Sign Up</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+body{background:#0b0e14;font-family:'Manrope',sans-serif;min-height:100vh;overflow-x:hidden}
+html.dark *{color:white}
+.orb{position:fixed;border-radius:9999px;filter:blur(100px);pointer-events:none;z-index:0}
+.o1{width:500px;height:500px;top:-150px;right:-100px;background:radial-gradient(circle,rgba(172,137,255,0.14) 0%,transparent 70%);animation:pulse 4s ease-in-out infinite}
+.o2{width:450px;height:450px;bottom:-150px;left:-100px;background:radial-gradient(circle,rgba(105,218,255,0.14) 0%,transparent 70%);animation:pulse 4s ease-in-out 1.5s infinite}
+.o3{width:300px;height:300px;top:30%;right:60%;background:radial-gradient(circle,rgba(255,96,204,0.09) 0%,transparent 70%);animation:pulse 4s ease-in-out 0.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.gbg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(172,137,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(172,137,255,0.03) 1px,transparent 1px);background-size:52px 52px}
+.glass{background:rgba(22,26,33,0.78);backdrop-filter:blur(32px);border:1px solid rgba(172,137,255,0.12)}
+.ai{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:12px;color:white;padding:13px 16px 13px 46px;width:100%;font-family:'Manrope',sans-serif;font-size:14px;transition:all 0.2s;outline:none}
+.ai:focus{border-color:rgba(172,137,255,0.5);background:rgba(172,137,255,0.06);box-shadow:0 0 0 3px rgba(172,137,255,0.12)}
+.ai::placeholder{color:rgba(169,171,179,0.6)}
+.ai.err{border-color:rgba(255,113,108,0.5)!important}
+.btn-p{width:100%;background:linear-gradient(135deg,#ac89ff,#7000ff);color:white;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;padding:14px;border-radius:12px;border:none;cursor:pointer;transition:all 0.2s}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(172,137,255,0.35)}
+.btn-p:active{transform:translateY(0)}
+.btn-s{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:white;font-weight:600;font-family:'Manrope',sans-serif;font-size:13px;padding:12px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s}
+.btn-s:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2)}
+.errmsg{color:#ff716c;font-size:11px;margin-top:4px;display:none}
+.errmsg.show{display:block}
+.lbl{display:block;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#a9abb3;margin-bottom:8px}
+.sbar-track{height:4px;border-radius:99px;background:rgba(255,255,255,0.07);overflow:hidden;margin-top:8px}
+.sbar{height:100%;border-radius:99px;transition:width 0.4s,background 0.4s;width:0}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:rgba(22,26,33,0.96);backdrop-filter:blur(20px);border:1px solid rgba(172,137,255,0.2);border-radius:12px;padding:12px 20px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;opacity:0;transition:all 0.3s;pointer-events:none;z-index:999;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.check-item{display:flex;align-items:center;gap:6px;font-size:11px;color:#a9abb3;transition:color 0.3s}
+.check-item.ok{color:#69daff}
+.check-item .dot{width:5px;height:5px;border-radius:50%;background:#45484f;transition:background 0.3s;flex-shrink:0}
+.check-item.ok .dot{background:#69daff}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 py-10">
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<div class="orb o3"></div>
+<div class="gbg"></div>
+
+<div class="w-full max-w-md relative z-10">
+  <!-- Brand -->
+  <div class="text-center mb-8">
+    <div style="display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#ac89ff,#69daff);box-shadow:0 0 40px rgba(172,137,255,0.35);margin-bottom:16px;animation:float 5s ease-in-out infinite">
+      <span class="material-symbols-outlined" style="font-size:26px;color:#1a0040;font-variation-settings:'FILL' 1">auto_awesome</span>
+    </div>
+    <h1 style="font-size:28px;font-weight:900;letter-spacing:-0.04em">NoteNova<span style="color:#ac89ff">AI</span></h1>
+    <p style="font-size:10px;letter-spacing:0.2em;color:#a9abb3;font-weight:700;text-transform:uppercase;margin-top:4px">Ethereal Intelligence Platform</p>
+  </div>
+
+  <!-- Card -->
+  <div class="glass rounded-3xl p-8 shadow-2xl">
+    <div class="mb-6">
+      <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(172,137,255,0.1);border:1px solid rgba(172,137,255,0.25);border-radius:999px;padding:4px 12px;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#ac89ff;margin-bottom:12px">
+        <span style="width:6px;height:6px;border-radius:50%;background:#ac89ff;animation:pulse 1.5s infinite"></span>
+        Create Account
+      </div>
+      <h2 style="font-size:22px;font-weight:900;letter-spacing:-0.03em">Start your intelligence journey</h2>
+      <p style="font-size:14px;color:#a9abb3;margin-top:4px">Free forever. No credit card required.</p>
+    </div>
+
+    <!-- Social -->
+    <div class="flex gap-3 mb-6">
+      <button class="btn-s" onclick="socialLogin('Google')">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#EA4335" d="M5.27 9.76A7.08 7.08 0 0 1 19.07 12h-7.06v2.4h9.95A9.5 9.5 0 1 1 9.25 2.9l1.7 1.7A7.04 7.04 0 0 0 5.27 9.76z"/></svg>
+        Google
+      </button>
+      <button class="btn-s" onclick="socialLogin('GitHub')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+        GitHub
+      </button>
+    </div>
+
+    <div class="flex items-center gap-3 mb-6">
+      <div style="flex:1;height:1px;background:rgba(255,255,255,0.07)"></div>
+      <span style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#a9abb3">or email</span>
+      <div style="flex:1;height:1px;background:rgba(255,255,255,0.07)"></div>
+    </div>
+
+    <!-- Form -->
+    <form id="sf" onsubmit="doSignup(event)" novalidate>
+      <!-- Name -->
+      <div class="mb-4">
+        <label class="lbl">Full Name</label>
+        <div style="position:relative">
+          <span class="material-symbols-outlined" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#a9abb3;font-size:20px">person</span>
+          <input id="sn" type="text" class="ai" placeholder="Alex Rivera" autocomplete="name"/>
+        </div>
+        <p class="errmsg" id="sn-e">Please enter your full name.</p>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-4">
+        <label class="lbl">Email Address</label>
+        <div style="position:relative">
+          <span class="material-symbols-outlined" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#a9abb3;font-size:20px">mail</span>
+          <input id="se" type="email" class="ai" placeholder="you@notenova.ai" autocomplete="email"/>
+        </div>
+        <p class="errmsg" id="se-e">Please enter a valid email address.</p>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-4">
+        <label class="lbl">Password</label>
+        <div style="position:relative">
+          <span class="material-symbols-outlined" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#a9abb3;font-size:20px">lock</span>
+          <input id="sp" type="password" class="ai" placeholder="Create a strong password" autocomplete="new-password" oninput="checkStrength(this.value)"/>
+          <span class="material-symbols-outlined" onclick="togglePw('sp',this)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#a9abb3;cursor:pointer;font-size:20px" onmouseover="this.style.color='#ac89ff'" onmouseout="this.style.color='#a9abb3'">visibility</span>
+        </div>
+        <!-- Strength Bar -->
+        <div class="sbar-track"><div class="sbar" id="sbar"></div></div>
+        <div id="strength-label" style="font-size:10px;color:#a9abb3;margin-top:4px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase"></div>
+        <!-- Requirements -->
+        <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3">
+          <div class="check-item" id="r-len"><span class="dot"></span>8+ characters</div>
+          <div class="check-item" id="r-up"><span class="dot"></span>Uppercase</div>
+          <div class="check-item" id="r-num"><span class="dot"></span>Number</div>
+          <div class="check-item" id="r-sym"><span class="dot"></span>Symbol</div>
+        </div>
+        <p class="errmsg" id="sp-e">Password must be at least 8 characters.</p>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-5">
+        <label class="lbl">Confirm Password</label>
+        <div style="position:relative">
+          <span class="material-symbols-outlined" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#a9abb3;font-size:20px">lock_reset</span>
+          <input id="sc" type="password" class="ai" placeholder="Repeat your password" autocomplete="new-password"/>
+          <span class="material-symbols-outlined" onclick="togglePw('sc',this)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#a9abb3;cursor:pointer;font-size:20px" onmouseover="this.style.color='#ac89ff'" onmouseout="this.style.color='#a9abb3'">visibility</span>
+        </div>
+        <p class="errmsg" id="sc-e">Passwords do not match.</p>
+      </div>
+
+      <!-- Terms -->
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:20px">
+        <button type="button" id="terms-toggle" onclick="toggleTerms()" style="width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);flex-shrink:0;margin-top:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s">
+          <span class="material-symbols-outlined" id="terms-check" style="font-size:14px;color:#ac89ff;display:none;font-variation-settings:'FILL' 1">check</span>
+        </button>
+        <span style="font-size:12px;color:#a9abb3;line-height:1.5">
+          I agree to the <a href="#" style="color:#ac89ff;font-weight:600;text-decoration:none">Terms of Service</a> and <a href="#" style="color:#ac89ff;font-weight:600;text-decoration:none">Privacy Policy</a>
+        </span>
+      </div>
+      <p class="errmsg" id="terms-e" style="margin-top:-12px;margin-bottom:12px">Please accept the terms to continue.</p>
+
+      <button type="submit" class="btn-p mb-4" id="sbtn">
+        <span id="sbtn-t" style="display:flex;align-items:center;justify-content:center;gap:8px">
+          <span class="material-symbols-outlined" style="font-size:18px">person_add</span>Create Account
+        </span>
+        <span id="sbtn-s" style="display:none;align-items:center;justify-content:center;gap:8px">
+          <svg style="animation:spin 1s linear infinite;width:16px;height:16px" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" opacity="0.25"/><path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.37 0 0 5.37 0 12h4z" opacity="0.75"/></svg>
+          Creating account...
+        </span>
+      </button>
+    </form>
+
+    <p style="text-align:center;font-size:14px;color:#a9abb3">
+      Already have an account?
+      <a href="login.html" style="color:#ac89ff;font-weight:700;text-decoration:none;margin-left:4px">Sign in →</a>
+    </p>
+  </div>
+
+  <!-- Benefits -->
+  <div class="flex justify-center gap-6 mt-6 flex-wrap">
+    <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#4b5563;font-weight:600">
+      <span class="material-symbols-outlined" style="font-size:14px;color:#374151">check_circle</span>Free forever
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#4b5563;font-weight:600">
+      <span class="material-symbols-outlined" style="font-size:14px;color:#374151">check_circle</span>AI-powered notes
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:#4b5563;font-weight:600">
+      <span class="material-symbols-outlined" style="font-size:14px;color:#374151">check_circle</span>No credit card
+    </div>
+  </div>
+</div>
+
+<div id="toast">
+  <span id="ti" class="material-symbols-outlined" style="font-size:18px;color:#ac89ff">check_circle</span>
+  <span id="tm">Success</span>
+</div>
+
+<script>
+var termsAccepted = false;
+
+function togglePw(id, icon) {
+  var i = document.getElementById(id);
+  i.type = i.type === 'password' ? 'text' : 'password';
+  icon.textContent = i.type === 'password' ? 'visibility' : 'visibility_off';
+}
+
+function toggleTerms() {
+  termsAccepted = !termsAccepted;
+  var chk = document.getElementById('terms-check');
+  var btn = document.getElementById('terms-toggle');
+  chk.style.display = termsAccepted ? 'flex' : 'none';
+  btn.style.background = termsAccepted ? 'rgba(172,137,255,0.15)' : 'rgba(255,255,255,0.05)';
+  btn.style.borderColor = termsAccepted ? 'rgba(172,137,255,0.5)' : 'rgba(255,255,255,0.15)';
+}
+
+function checkStrength(pw) {
+  var bar = document.getElementById('sbar');
+  var lbl = document.getElementById('strength-label');
+  var checks = { len: pw.length >= 8, up: /[A-Z]/.test(pw), num: /[0-9]/.test(pw), sym: /[^A-Za-z0-9]/.test(pw) };
+  var score = Object.values(checks).filter(Boolean).length;
+  ['r-len','r-up','r-num','r-sym'].forEach(function(id, i) {
+    var el = document.getElementById(id);
+    var vals = [checks.len, checks.up, checks.num, checks.sym];
+    el.classList.toggle('ok', vals[i]);
+  });
+  var configs = [
+    { w:'0%', bg:'transparent', txt:'' },
+    { w:'25%', bg:'#ff716c', txt:'Weak' },
+    { w:'50%', bg:'#ff9a3c', txt:'Fair' },
+    { w:'75%', bg:'#69daff', txt:'Good' },
+    { w:'100%', bg:'#ac89ff', txt:'Strong ✦' }
+  ];
+  var c = configs[score];
+  bar.style.width = c.w; bar.style.background = c.bg;
+  lbl.textContent = c.txt; lbl.style.color = c.bg;
+}
+
+function toast(msg, err) {
+  var t = document.getElementById('toast'), ti = document.getElementById('ti'), tm = document.getElementById('tm');
+  ti.textContent = err ? 'error' : 'check_circle';
+  ti.style.color = err ? '#ff716c' : '#ac89ff';
+  tm.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 3200);
+}
+
+function socialLogin(p) { toast(p + ' OAuth — connect your backend to enable this.'); }
+
+function clearErr() {
+  document.querySelectorAll('.errmsg').forEach(function(e) { e.classList.remove('show'); });
+  document.querySelectorAll('.ai').forEach(function(i) { i.classList.remove('err'); });
+}
+
+async function doSignup(e) {
+  e.preventDefault(); clearErr();
+  var name = document.getElementById('sn').value.trim();
+  var email = document.getElementById('se').value.trim();
+  var pw = document.getElementById('sp').value;
+  var cpw = document.getElementById('sc').value;
+  var ok = true;
+
+  if (!name || name.length < 2) { document.getElementById('sn').classList.add('err'); document.getElementById('sn-e').classList.add('show'); ok = false; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { document.getElementById('se').classList.add('err'); document.getElementById('se-e').classList.add('show'); ok = false; }
+  if (!pw || pw.length < 8) { document.getElementById('sp').classList.add('err'); document.getElementById('sp-e').classList.add('show'); ok = false; }
+  if (pw !== cpw) { document.getElementById('sc').classList.add('err'); document.getElementById('sc-e').classList.add('show'); ok = false; }
+  if (!termsAccepted) { document.getElementById('terms-e').classList.add('show'); ok = false; }
+  if (!ok) return;
+
+  document.getElementById('sbtn-t').style.display = 'none';
+  document.getElementById('sbtn-s').style.display = 'flex';
+  document.getElementById('sbtn').disabled = true;
+
+  await new Promise(function(r) { setTimeout(r, 1500); });
+
+  var users = JSON.parse(localStorage.getItem('nn-users') || '[]');
+  if (users.find(function(u) { return u.email === email; })) {
+    document.getElementById('sbtn-t').style.display = 'flex';
+    document.getElementById('sbtn-s').style.display = 'none';
+    document.getElementById('sbtn').disabled = false;
+    document.getElementById('se').classList.add('err');
+    document.getElementById('se-e').textContent = 'An account with this email already exists.';
+    document.getElementById('se-e').classList.add('show');
+    return;
+  }
+
+  users.push({ name: name, email: email, password: btoa(pw), createdAt: Date.now() });
+  localStorage.setItem('nn-users', JSON.stringify(users));
+  localStorage.setItem('nn-current-user', JSON.stringify({ email: email, name: name }));
+
+  document.getElementById('sbtn-t').style.display = 'flex';
+  document.getElementById('sbtn-s').style.display = 'none';
+  document.getElementById('sbtn').disabled = false;
+
+  toast('Account created! Welcome to NoteNova, ' + name + ' ✦');
+  setTimeout(function() { window.location.href = 'index.html'; }, 1600);
+}
+
+try { var cu = JSON.parse(localStorage.getItem('nn-current-user')); if (cu && cu.email) window.location.href = 'index.html'; } catch(e) {}
+</script>
+</body>
+</html>

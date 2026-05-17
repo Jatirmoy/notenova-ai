@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NoteNova AI - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+    extend: {
+        "colors": {
+            "on-tertiary": "#440032",
+            "on-secondary-fixed-variant": "#6300e2",
+            "outline": "#73757d",
+            "on-primary-fixed": "#002a35",
+            "error-dim": "#d7383b",
+            "tertiary": "#ff60cc",
+            "inverse-on-surface": "#52555c",
+            "surface-container-low": "#10131a",
+            "primary-dim": "#00c0ea",
+            "on-tertiary-container": "#000000",
+            "surface-bright": "#282c36",
+            "tertiary-dim": "#ff60cc",
+            "primary-fixed": "#00cffc",
+            "secondary-dim": "#874cff",
+            "primary": "#69daff",
+            "surface-variant": "#22262f",
+            "secondary": "#ac89ff",
+            "on-error": "#490006",
+            "surface-tint": "#69daff",
+            "tertiary-fixed": "#ff88d3",
+            "primary-container": "#00cffc",
+            "on-primary": "#004a5d",
+            "tertiary-container": "#fd00c5",
+            "error": "#ff716c",
+            "primary-fixed-dim": "#00c0ea",
+            "on-primary-container": "#004050",
+            "surface-container": "#161a21",
+            "inverse-primary": "#006880",
+            "on-tertiary-fixed": "#350027",
+            "surface": "#0b0e14",
+            "background": "#0b0e14",
+            "on-secondary-fixed": "#41009a",
+            "surface-container-high": "#1c2028",
+            "on-primary-fixed-variant": "#004a5c",
+            "tertiary-fixed-dim": "#ff6dce",
+            "surface-container-highest": "#22262f",
+            "secondary-fixed-dim": "#ceb9ff",
+            "secondary-fixed": "#dac9ff",
+            "outline-variant": "#45484f",
+            "on-tertiary-fixed-variant": "#700056",
+            "on-secondary-container": "#f8f1ff",
+            "error-container": "#9f0519",
+            "on-surface-variant": "#a9abb3",
+            "inverse-surface": "#f9f9ff",
+            "on-background": "#ecedf6",
+            "surface-container-lowest": "#000000",
+            "on-secondary": "#290067",
+            "secondary-container": "#7000ff",
+            "on-error-container": "#ffa8a3",
+            "surface-dim": "#0b0e14",
+            "on-surface": "#ecedf6"
+        },
+        "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+        },
+        "fontFamily": {
+            "headline": ["Manrope"],
+            "body": ["Manrope"],
+            "label": ["Manrope"]
+        }
+    },
+    },
+}
+</script>
+<style>
+body { font-family: 'Manrope', sans-serif; }
+.glass-panel {
+    background: rgba(34, 38, 47, 0.4);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(115, 117, 125, 0.15);
+}
+.mesh-gradient {
+    background: 
+        radial-gradient(at 0% 0%, rgba(105, 218, 255, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(172, 137, 255, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(255, 96, 204, 0.1) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(0, 207, 252, 0.1) 0px, transparent 50%);
+    background-attachment: fixed;
+}
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.lume-shadow {
+    box-shadow: 0 8px 32px 0 rgba(105, 218, 255, 0.06);
+}
+.live-indicator-ring {
+    animation: pulse-ring 2s ease-in-out infinite;
+}
+@keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.4; }
+    100% { transform: scale(2.5); opacity: 0; }
+}
+@keyframes pulse-active {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.02); filter: brightness(1.2); }
+}
+.pulse-active {
+    animation: pulse-active 3s ease-in-out infinite;
+}
+.tactile-glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Chat bubble styling */
+.chat-bubble-user {
+    background-color: rgba(6, 182, 212, 0.2);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    border-radius: 12px 12px 0 12px;
+    align-self: flex-end;
+}
+.chat-bubble-ai {
+    background-color: rgba(34, 38, 47, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px 12px 12px 0;
+    align-self: flex-start;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+</style>
+
+<style>
+/* Custom Overrides */
+html.dark * {
+    color: white !important;
+}
+.lab-bg {
+    position: relative;
+}
+html.dark .lab-bg {
+    background-color: #0b0e14 !important;
+}
+.lab-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  max-width: 100vw;
+  max-height: 100vh;
+  box-sizing: border-box;
+  z-index: -1;
+  pointer-events: none;
+}
+.animated-bg-container {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -2;
+    pointer-events: none;
+}
+.animated-pulse-1 {
+    position: absolute; top: 0; left: 25%; width: 24rem; height: 24rem;
+    background-color: rgba(139, 92, 246, 0.1); border-radius: 9999px; mix-blend-mode: normal;
+    filter: blur(128px); animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.animated-pulse-2 {
+    position: absolute; bottom: 0; right: 25%; width: 24rem; height: 24rem;
+    background-color: rgba(99, 102, 241, 0.1); border-radius: 9999px; mix-blend-mode: normal;
+    filter: blur(128px); animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; animation-delay: 0.7s;
+}
+.animated-pulse-3 {
+    position: absolute; top: 25%; right: 33.33%; width: 16rem; height: 16rem;
+    background-color: rgba(217, 70, 239, 0.1); border-radius: 9999px; mix-blend-mode: normal;
+    filter: blur(96px); animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; animation-delay: 1s;
+}
+</style>
+</head>
+<body class="lab-bg bg-background selection:bg-primary-container selection:text-on-primary-container mesh-gradient h-screen overflow-hidden flex flex-col">
+<div class="animated-bg-container">
+    <div class="animated-pulse-1"></div>
+    <div class="animated-pulse-2"></div>
+    <div class="animated-pulse-3"></div>
+</div>
+
+    <!-- TopNavBar -->
+    <header class="flex-shrink-0 w-full z-40 bg-slate-900/60 backdrop-blur-3xl shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] border-b border-white/5">
+        <div class="flex justify-between items-center px-6 py-3">
+            <div class="flex items-center gap-8">
+                <span class="text-xl font-bold text-cyan-400 font-manrope tracking-tight">NoteNova AI</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle-btn" class="hover:bg-cyan-400/10 transition-colors p-2 rounded-full active:scale-95 duration-200">
+                    <span class="material-symbols-outlined text-cyan-400">dark_mode</span>
+                </button>
+                <button id="toggle-ai-sidebar-btn" class="hover:bg-cyan-400/10 transition-colors p-2 rounded-full active:scale-95 duration-200 flex items-center justify-center relative">
+                    <span class="material-symbols-outlined text-cyan-400">robot_2</span>
+                    <span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                </button>
+                <a href="settings.html" class="w-10 h-10 rounded-full overflow-hidden border-2 border-cyan-400/20 hover:border-cyan-400 transition-colors cursor-pointer block">
+                    <img alt="User profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD8srbhrjwoIt3soz7nvbmo_ifQYGaIxceWkTUDSQO_M5Pyflj8TxjxdI-1ABvH7z4k1F1VkJh-2XFkw0qJ7RuKn0DLjDsi8R1W5y-5R5KV-eQ5625uXn7f8GmBa4bzGG9X7lDzSI6WizR4bllxdy0InALkFmXnenhZRCqQZC9CGIE9c2-KW-QSxCnMG3atd7HYRuYrEwcg1G6gQoVatYVv-Xoywu6OnKdhkuTtqdhotWAuzk8zqZcYyuAm8VuwHorV7XzQSdbQlFb"/>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex flex-1 overflow-hidden">
+        <!-- SideNavBar -->
+        <aside class="hidden md:flex flex-col h-full w-64 bg-slate-950/40 backdrop-blur-2xl border-r border-white/5 p-4 space-y-2 shadow-[20px_0_40px_rgba(0,0,0,0.5)]">
+            <div class="mb-8 px-2">
+                <div class="flex items-center gap-3 mt-4">
+                    <div class="relative">
+                        <div class="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-cyan-500">bolt</span>
+                        </div>
+                        <div class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-primary-container rounded-full">
+                            <div class="absolute inset-0 bg-primary rounded-full live-indicator-ring"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-white font-black text-lg leading-tight">NoteNova AI</p>
+                        <p class="text-[10px] uppercase tracking-widest font-bold text-slate-300">Ethereal Intelligence</p>
+                    </div>
+                </div>
+            </div>
+            <button id="new-note-sidebar-btn" class="w-full bg-cyan-500/10 font-bold py-3 px-4 rounded-xl flex items-center gap-3 mb-6 hover:bg-cyan-500/20 transition-all active:scale-95 text-white">
+                <span class="material-symbols-outlined">add</span>
+                <span> New Note</span>
+            </button>
+            <nav class="flex-1 space-y-1">
+                <a class="flex items-center gap-3 px-4 py-3 bg-cyan-500/20 rounded-lg shadow-[inset_0_0_10px_rgba(6,182,212,0.2)] font-manrope text-sm font-medium text-white" href="index.html">
+                    <span class="material-symbols-outlined">description</span> All Notes
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 hover:text-white hover:backdrop-blur-md hover:bg-white/5 rounded-lg transition-transform hover:translate-x-1 font-manrope text-sm font-medium text-slate-100" href="high_priority.html">
+                    <span class="material-symbols-outlined">star</span> High Priority
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 hover:text-white hover:backdrop-blur-md hover:bg-white/5 rounded-lg transition-transform hover:translate-x-1 font-manrope text-sm font-medium text-slate-100" href="study_hub.html">
+                    <span class="material-symbols-outlined">label</span> Study Hub
+                </a>
+                <a class="flex items-center gap-3 px-4 py-3 hover:text-white hover:backdrop-blur-md hover:bg-white/5 rounded-lg transition-transform hover:translate-x-1 font-manrope text-sm font-medium text-slate-100" href="archive.html">
+                    <span class="material-symbols-outlined">delete</span> Archive
+                </a>
+            </nav>
+            <div class="pt-6 border-t border-white/5 space-y-1">
+                <p class="px-4 text-[10px] uppercase tracking-widest font-bold mb-2 text-slate-300">Projects</p>
+                <a class="flex items-center gap-3 px-4 py-2 hover:text-white text-sm font-medium text-slate-100" href="#"><span class="material-symbols-outlined text-xs">tag</span>#Study</a>
+                <a class="flex items-center gap-3 px-4 py-2 hover:text-white text-sm font-medium text-slate-100" href="#"><span class="material-symbols-outlined text-xs">tag</span>#Exam</a>
+                <a class="flex items-center gap-3 px-4 py-2 hover:text-white text-sm font-medium text-slate-100" href="#"><span class="material-symbols-outlined text-xs">tag</span>#Ideas</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main-content" class="flex-1 overflow-y-auto px-6 py-8 relative transition-all duration-300">
+            <!-- Central Search Section -->
+            <div id="search-section-container" class="flex flex-col items-center justify-center py-10 mb-8 w-full transition-all duration-500">
+                
+                <div class="gooey-search-wrapper" id="gooey-search-parent">
+                    <div class="gooey-input-container group" id="gooey-input-box">
+                        <!-- Animated Background -->
+                        <div class="gooey-input-bg"></div>
+                        
+                        <!-- Gooey Particle Layer -->
+                        <div class="gooey-filter-container" id="particle-container"></div>
+
+                        <div class="pl-5 py-4 flex items-center z-10">
+                            <span id="search-icon" class="material-symbols-outlined text-cyan-400 group-focus-within:text-white transition-all duration-300">search</span>
+                            <div id="search-spinner" class="hidden animate-spin h-5 w-5 border-2 border-cyan-400 border-t-transparent rounded-full ml-1"></div>
+                        </div>
+
+                        <input id="note-generator-input" 
+                               type="text" 
+                               placeholder="Ask Nova to generate a note or summarize a topic..." 
+                               autocomplete="off"
+                               class="w-full py-4 bg-transparent border-none outline-none focus:ring-0 placeholder:text-slate-500 font-medium text-lg text-white relative z-10 pl-1 pr-24">
+
+                        <div class="absolute right-2 flex items-center z-20">
+                            <button id="main-distill-btn" class="hover:bg-cyan-400 bg-cyan-500 text-slate-950 w-10 h-10 flex items-center justify-center rounded-full transition-all duration-300 active:scale-95 shadow-lg shadow-cyan-500/20">
+                                <span class="material-symbols-outlined font-bold">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Suggestions Dropdown -->
+                    <div id="nova-suggestions-list" class="nova-suggestions">
+                        <!-- Items injected via JS -->
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-4 px-4 flex-wrap mt-6">
+                    <button class="tactile-glass flex items-center justify-center gap-2 px-4 py-2 rounded-xl hover:bg-white/10 transition-all group/tool active:scale-95">
+                        <span class="material-symbols-outlined text-cyan-400 text-xl group-hover/tool:scale-110 transition-transform">mic</span>
+                        <span class="text-xs font-bold text-slate-300 group-hover/tool:text-cyan-400 uppercase tracking-widest">Voice</span>
+                    </button>
+                    <button class="tactile-glass flex items-center justify-center gap-2 px-4 py-2 rounded-xl hover:bg-white/10 transition-all group/tool active:scale-95">
+                        <span class="material-symbols-outlined text-cyan-400 text-xl group-hover/tool:scale-110 transition-transform">cloud_upload</span>
+                        <span class="text-xs font-bold text-slate-300 group-hover/tool:text-cyan-400 uppercase tracking-widest">Files</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Header Section -->
+            <div id="intelligence-hub-header" class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 max-w-6xl mx-auto">
+                <div>
+                    <h1 class="text-4xl font-extrabold tracking-tight font-headline">Intelligence Hub</h1>
+                    <p class="mt-2 max-w-md text-slate-100">Your digital thought-cloud, distilled into ethereal brilliance.</p>
+                </div>
+                <div class="flex items-center gap-3 p-1 bg-surface-container-low rounded-full w-fit border border-white/5">
+                    <button class="px-4 py-2 rounded-full bg-surface-container-highest text-primary font-semibold text-sm flex items-center gap-2 lume-shadow transition-all border border-white/5">
+                        <span class="material-symbols-outlined text-lg">grid_view</span> Grid
+                    </button>
+                    <button class="px-4 py-2 rounded-full font-medium text-sm flex items-center gap-2 hover:bg-white/5 transition-all text-slate-100">
+                        <span class="material-symbols-outlined text-lg">view_list</span> List
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Bento Note Grid -->
+            <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto pb-20">
+                <!-- Notes will be injected here. Initially add the 'New Exploration' card first -->
+                <article id="new-exploration-card" class="initial-card group relative glass-panel rounded-xl p-6 lume-shadow transition-all hover:scale-[1.01] hover:backdrop-blur-3xl overflow-hidden border-dashed border-white/10 flex flex-col items-center justify-center min-h-[250px] cursor-pointer bg-white/[0.02]">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary transition-all">
+                        <span class="material-symbols-outlined text-primary group-hover:text-on-primary text-3xl">add_circle</span>
+                    </div>
+                    <p class="font-bold text-white">New Exploration</p>
+                    <p class="text-xs mt-1 text-slate-100">Distill your next thought</p>
+                </article>
+                
+                <!-- Card 1 -->
+                <article class="initial-card group relative glass-panel rounded-xl p-6 lume-shadow transition-all hover:scale-[1.01] hover:backdrop-blur-3xl overflow-hidden min-h-[250px]">
+                    <div class="relative z-10 flex flex-col h-full">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-[10px] font-bold text-primary px-3 py-1 bg-primary/10 rounded-full border border-primary/20 tracking-widest uppercase">Ethereal Insight</span>
+                            <span class="text-xs font-medium text-slate-100">Just now</span>
+                        </div>
+                        <h2 class="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">Welcome to NoteNova AI</h2>
+                        <p class="leading-relaxed text-sm mb-6 text-slate-100 flex-1">
+                            Start creating notes instantly by typing in the search bar above. Your queries will be turned into AI-generated smart notes and appear here. You can also ask the AI assistant on the right panel!
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </main>
+        
+        <!-- Extracted Right Sidebar for AI Assistant - Modified to be hidden and fixed by default -->
+        <aside id="ai-sidebar" class="w-80 lg:w-96 fixed right-0 top-0 h-full bg-slate-900/90 backdrop-blur-3xl border-l border-white/10 flex flex-col shadow-[-20px_0_50px_rgba(0,0,0,0.5)] transform translate-x-full hidden transition-transform duration-300 z-[100]">
+            <!-- Header -->
+            <div class="p-4 border-b border-white/5 flex justify-between items-center bg-slate-950/40">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center border border-white/5">
+                        <span class="material-symbols-outlined text-tertiary text-lg">robot_2</span>
+                    </div>
+                    <span class="text-white font-bold tracking-tight">Nova Assistant</span>
+                </div>
+                <button id="close-ai-sidebar" class="text-slate-400 hover:text-white transition-colors bg-white/5 hover:bg-white/10 p-1.5 rounded-md">
+                    <span class="material-symbols-outlined text-sm">close</span>
+                </button>
+            </div>
+            
+            <!-- Chat Area -->
+            <div id="ai-chat-container" class="flex-1 overflow-y-auto p-4 flex flex-col gap-4">
+                <!-- Welcome greeting -->
+                <div class="chat-bubble-ai p-3 px-4 max-w-[85%]">
+                    <p class="text-sm text-slate-100 font-medium">Hello! I am Nova, your official guide to NoteNova AI. I can help you navigate your Study Hub or explain any intelligence you've distilled. How can I assist you today?</p>
+                    <span class="text-[10px] text-slate-400 mt-1 block">Just now</span>
+                </div>
+            </div>
+            
+            <!-- Input Area -->
+            <div class="p-4 bg-slate-950/40 border-t border-white/5">
+                <div class="relative">
+                    <textarea id="ai-chat-input" rows="1" class="w-full bg-surface-container-low border border-white/10 rounded-2xl pl-4 pr-12 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-tertiary/50 placeholder:text-slate-500 resize-none overflow-hidden" placeholder="Ask Nova something..."></textarea>
+                    <button id="ai-send-btn" class="absolute right-2 bottom-2 w-8 h-8 flex items-center justify-center text-tertiary hover:bg-tertiary/10 rounded-xl transition-colors">
+                        <span class="material-symbols-outlined text-lg">send</span>
+                    </button>
+                </div>
+                <p class="text-[10px] text-slate-500 text-center mt-2">Powered by OpenRouter ✨</p>
+            </div>
+        </aside>
+    </div>
+    
+    <script src="./shared.js?v=3"></script>
+    <script src="./app.js?v=3"></script>
+</body>
+</html>

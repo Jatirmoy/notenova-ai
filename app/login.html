@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NoteNova AI — Sign In</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  body { background:#0b0e14; font-family:'Manrope',sans-serif; min-height:100vh; overflow-x:hidden; }
+  html.dark * { color:white; }
+  .orb { position:fixed; border-radius:9999px; filter:blur(100px); pointer-events:none; z-index:0; }
+  .orb-1 { width:500px;height:500px;top:-150px;left:-150px;background:radial-gradient(circle,rgba(105,218,255,0.13) 0%,transparent 70%);animation:pulse 4s ease-in-out infinite; }
+  .orb-2 { width:450px;height:450px;bottom:-150px;right:-150px;background:radial-gradient(circle,rgba(172,137,255,0.13) 0%,transparent 70%);animation:pulse 4s ease-in-out 1.5s infinite; }
+  .orb-3 { width:300px;height:300px;top:40%;left:55%;background:radial-gradient(circle,rgba(255,96,204,0.09) 0%,transparent 70%);animation:pulse 4s ease-in-out 0.8s infinite; }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+  .grid-bg { position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(105,218,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(105,218,255,0.03) 1px,transparent 1px);background-size:52px 52px; }
+  .glass { background:rgba(22,26,33,0.75);backdrop-filter:blur(32px);border:1px solid rgba(105,218,255,0.1); }
+  .ai { background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);border-radius:12px;color:white;padding:14px 16px 14px 46px;width:100%;font-family:'Manrope',sans-serif;font-size:14px;transition:all 0.2s;outline:none; }
+  .ai:focus { border-color:rgba(105,218,255,0.5);background:rgba(105,218,255,0.06);box-shadow:0 0 0 3px rgba(105,218,255,0.12); }
+  .ai::placeholder { color:rgba(169,171,179,0.6); }
+  .ai.err { border-color:rgba(255,113,108,0.5); }
+  .btn-p { width:100%;background:linear-gradient(135deg,#69daff,#00c0ea);color:#002a35;font-weight:800;font-size:13px;letter-spacing:0.06em;text-transform:uppercase;padding:14px;border-radius:12px;border:none;cursor:pointer;transition:all 0.2s; }
+  .btn-p:hover { transform:translateY(-2px);box-shadow:0 10px 30px rgba(105,218,255,0.3); }
+  .btn-p:active { transform:translateY(0); }
+  .btn-s { width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:white;font-weight:600;font-family:'Manrope',sans-serif;font-size:13px;padding:12px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s; }
+  .btn-s:hover { background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2); }
+  .errmsg { color:#ff716c;font-size:11px;margin-top:4px;display:none; }
+  .errmsg.show { display:block; }
+  .lbl { display:block;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#a9abb3;margin-bottom:8px; }
+  #toast { position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);background:rgba(22,26,33,0.96);backdrop-filter:blur(20px);border:1px solid rgba(105,218,255,0.2);border-radius:12px;padding:12px 20px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;opacity:0;transition:all 0.3s;pointer-events:none;z-index:999;white-space:nowrap; }
+  #toast.show { opacity:1;transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="grid-bg"></div>
+
+<div class="w-full max-w-md relative z-10">
+  <!-- Brand -->
+  <div class="text-center mb-8">
+    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#69daff] to-[#ac89ff] shadow-[0_0_40px_rgba(105,218,255,0.3)] mb-4" style="animation:float 5s ease-in-out infinite">
+      <span class="material-symbols-outlined text-2xl text-[#002a35]" style="font-variation-settings:'FILL' 1">auto_awesome</span>
+    </div>
+    <h1 class="text-3xl font-black tracking-tighter">NoteNova<span style="color:#69daff">AI</span></h1>
+    <p style="font-size:10px;letter-spacing:0.2em;color:#a9abb3;font-weight:700;text-transform:uppercase;margin-top:4px">Ethereal Intelligence Platform</p>
+  </div>
+
+  <!-- Card -->
+  <div class="glass rounded-3xl p-8 shadow-2xl">
+    <div class="mb-6">
+      <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(105,218,255,0.08);border:1px solid rgba(105,218,255,0.2);border-radius:999px;padding:4px 12px;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#69daff;margin-bottom:12px">
+        <span style="width:6px;height:6px;border-radius:50%;background:#69daff;animation:pulse 1.5s infinite"></span>
+        Secure Login
+      </div>
+      <h2 class="text-2xl font-black tracking-tight">Welcome back</h2>
+      <p style="font-size:14px;color:#a9abb3;margin-top:4px">Sign in to continue your intelligence journey.</p>
+    </div>
+
+    <!-- Social -->
+    <div class="flex gap-3 mb-6">
+      <button class="btn-s" onclick="socialLogin('Google')">
+        <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#EA4335" d="M5.27 9.76A7.08 7.08 0 0 1 19.07 12h-7.06v2.4h9.95A9.5 9.5 0 1 1 9.25 2.9l1.7 1.7A7.04 7.04 0 0 0 5.27 9.76z"/></svg>
+        Google
+      </button>
+      <button class="btn-s" onclick="socialLogin('GitHub')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+        GitHub
+      </button>
+    </div>
+
+    <!-- Divider -->
+    <div class="flex items-center gap-3 mb-6">
+      <div style="flex:1;height:1px;background:rgba(255,255,255,0.07)"></div>
+      <span style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#a9abb3">or email</span>
+      <div style="flex:1;height:1px;background:rgba(255,255,255,0.07)"></div>
+    </div>
+
+    <!-- Form -->
+    <form id="lf" onsubmit="doLogin(event)" novalidate>
+      <div class="mb-4">
+        <label class="lbl">Email Address</label>
+        <div style="position:relative">
+          <span class="material-symbols-outlined" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#a9abb3;font-size:20px">mail</span>
+          <input id="le" type="email" class="ai" placeholder="you@notenova.ai" autocomplete="email"/>
+        </div>
+        <p class="errmsg" id="le-err">Please enter a valid email address.</p>
+      </div>
+
+      <div class="mb-5">
+        <div class="flex justify-between items-center mb-2">
+          <label class="lbl" style="margin-bottom:0">Password</label>
+          <a href="#" style="font-size:11px;color:#69daff;font-weight:600;text-decoration:none">Forgot password?</a>
+        </div>
+        <div style="position:relative">
+          <span class="material-symbols-outlined" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#a9abb3;font-size:20px">lock</span>
+          <input id="lp" type="password" class="ai" placeholder="••••••••" autocomplete="current-password"/>
+          <span class="material-symbols-outlined" onclick="togglePw('lp',this)" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#a9abb3;cursor:pointer;font-size:20px;transition:color 0.2s" onmouseover="this.style.color='#69daff'" onmouseout="this.style.color='#a9abb3'">visibility</span>
+        </div>
+        <p class="errmsg" id="lp-err">Password must be at least 6 characters.</p>
+      </div>
+
+      <button type="submit" class="btn-p mb-4" id="lbtn">
+        <span id="lbtn-t" style="display:flex;align-items:center;justify-content:center;gap:8px">
+          <span class="material-symbols-outlined" style="font-size:18px">login</span>Sign In
+        </span>
+        <span id="lbtn-s" style="display:none;align-items:center;justify-content:center;gap:8px">
+          <svg style="animation:spin 1s linear infinite;width:16px;height:16px" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" opacity="0.25"/><path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.37 0 0 5.37 0 12h4z" opacity="0.75"/></svg>
+          Authenticating...
+        </span>
+      </button>
+    </form>
+
+    <p style="text-align:center;font-size:14px;color:#a9abb3">
+      Don't have an account?
+      <a href="signup.html" style="color:#69daff;font-weight:700;text-decoration:none;margin-left:4px">Create one free →</a>
+    </p>
+  </div>
+
+  <p style="text-align:center;font-size:10px;color:#374151;margin-top:20px">
+    By signing in you agree to our <a href="#" style="color:#4b5563">Terms</a> & <a href="#" style="color:#4b5563">Privacy Policy</a>
+  </p>
+</div>
+
+<div id="toast">
+  <span id="ti" class="material-symbols-outlined" style="font-size:18px;color:#69daff">check_circle</span>
+  <span id="tm">Success</span>
+</div>
+
+<style>@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes spin{to{transform:rotate(360deg)}}</style>
+<script>
+function togglePw(id, icon) {
+  var i = document.getElementById(id);
+  i.type = i.type === 'password' ? 'text' : 'password';
+  icon.textContent = i.type === 'password' ? 'visibility' : 'visibility_off';
+}
+function toast(msg, err) {
+  var t = document.getElementById('toast'), ti = document.getElementById('ti'), tm = document.getElementById('tm');
+  ti.textContent = err ? 'error' : 'check_circle';
+  ti.style.color = err ? '#ff716c' : '#69daff';
+  tm.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+function socialLogin(p) { toast(p + ' OAuth — connect your backend to enable this.'); }
+function clearErr() {
+  document.querySelectorAll('.errmsg').forEach(e => e.classList.remove('show'));
+  document.querySelectorAll('.ai').forEach(i => i.classList.remove('err'));
+}
+async function doLogin(e) {
+  e.preventDefault(); clearErr();
+  var em = document.getElementById('le').value.trim(), pw = document.getElementById('lp').value;
+  var ok = true;
+  if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { document.getElementById('le').classList.add('err'); document.getElementById('le-err').classList.add('show'); ok = false; }
+  if (!pw || pw.length < 6) { document.getElementById('lp').classList.add('err'); document.getElementById('lp-err').classList.add('show'); ok = false; }
+  if (!ok) return;
+  document.getElementById('lbtn-t').style.display = 'none';
+  document.getElementById('lbtn-s').style.display = 'flex';
+  document.getElementById('lbtn').disabled = true;
+  await new Promise(r => setTimeout(r, 1400));
+  var users = JSON.parse(localStorage.getItem('nn-users') || '[]');
+  var user = users.find(u => u.email === em && u.password === btoa(pw));
+  document.getElementById('lbtn-t').style.display = 'flex';
+  document.getElementById('lbtn-s').style.display = 'none';
+  document.getElementById('lbtn').disabled = false;
+  if (user) {
+    localStorage.setItem('nn-current-user', JSON.stringify({email: user.email, name: user.name}));
+    toast('Welcome back, ' + user.name + '!');
+    setTimeout(() => window.location.href = 'index.html', 1400);
+  } else {
+    toast('Invalid email or password.', true);
+  }
+}
+try { var cu = JSON.parse(localStorage.getItem('nn-current-user')); if (cu && cu.email) window.location.href = 'index.html'; } catch(e) {}
+</script>
+</body>
+</html>

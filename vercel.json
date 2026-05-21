@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "env": {
+    "VITE_OPENROUTER_API_KEY": "@vite_openrouter_api_key"
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" }
+  ]
+}

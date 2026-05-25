@@ -1656,6 +1656,7 @@
     setupFileUpload();
     setupGridList();
     setupNewNoteButton();
+    setupGlobalSearch();
     injectNovaSidebar();
     setupFloatingAssistant();
     setupTopAssistantBtn();

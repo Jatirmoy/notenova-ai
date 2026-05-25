@@ -1,7 +1,7 @@
 // NoteNova AI — Main Application Logic (index.html only)
 // Handles: Note Generation and Main Search Engine
 
-const API_KEY = import.meta.env.VITE_OPENROUTER_API_KEY;
+const API_KEY = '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';
 const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const MODEL = 'meta-llama/llama-3.1-8b-instruct';
 
@@ -10,7 +10,7 @@ let currentNoteContext = null;
 let mainThreadHistory = [];
 let currentSessionNoteId = null; // Tracks the single note for the active chat session
 
-document.addEventListener('DOMContentLoaded', () => {
+function initApp() {
     const noteGeneratorInput = document.getElementById('note-generator-input');
     const notesGrid = document.getElementById('notes-grid');
     const searchSpinner = document.getElementById('search-spinner');
@@ -671,4 +671,10 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
         console.warn("sessionStorage read error:", err);
     }
-});
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
+}
